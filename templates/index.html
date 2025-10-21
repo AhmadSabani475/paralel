@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Penentu Bilangan Prima Paralel</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f4f4f4;
+      }
+      .container {
+        max-width: 800px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        border-bottom: 2px solid #ccc;
+        padding-bottom: 10px;
+      }
+      form {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        border: 1px solid #eee;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        box-sizing: border-box;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      button {
+        background-color: #5cb85c;
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 15px;
+      }
+      button:hover {
+        background-color: #4cae4c;
+      }
+      .result-box {
+        border: 1px solid #337ab7;
+        padding: 15px;
+        border-radius: 5px;
+        background-color: #d9edf7;
+        color: #31708f;
+        margin-top: 20px;
+      }
+      .error {
+        border-color: #a94442;
+        background-color: #f2dede;
+        color: #a94442;
+      }
+      .info {
+        background-color: #e8e8e8;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Aplikasi Komputasi Paralel Bilangan Prima</h1>
+
+      <div class="info">
+        Sistem Anda memiliki **{{ available_cores }}** core CPU logis.
+      </div>
+
+      <form method="POST">
+        <label for="max_num">Batas Bilangan Prima (N):</label>
+        <input
+          type="number"
+          id="max_num"
+          name="max_num"
+          value="500000"
+          required
+          min="2"
+        />
+
+        <label for="num_cores">Jumlah Core CPU yang Digunakan:</label>
+        <input
+          type="number"
+          id="num_cores"
+          name="num_cores"
+          value="{{ available_cores }}"
+          required
+          min="1"
+          max="{{ available_cores }}"
+        />
+
+        <button type="submit">Hitung Secara Paralel</button>
+      </form>
+
+      {% if results %} {% if results.error %}
+      <div class="result-box error">
+        <strong>Kesalahan:</strong> {{ results.error }}
+      </div>
+      {% else %}
+      <div class="result-box">
+        <h2>Hasil Komputasi</h2>
+        <p><strong>Batas N:</strong> {{ results.max_num | int }}</p>
+        <p><strong>Core Digunakan:</strong> {{ results.num_processes }}</p>
+        <hr />
+        <p><strong>Total Waktu Eksekusi:</strong> {{ results.time }}</p>
+        <p>
+          <strong>Total Bilangan Prima Ditemukan:</strong> {{
+          results.total_primes | int }}
+        </p>
+
+        <h3>Detail</h3>
+        <p>
+          <strong>10 Bilangan Prima Pertama:</strong> {{ results.primes_sample |
+          join(', ') }}
+        </p>
+        <p><strong>Pembagian Rentang Tugas:</strong></p>
+        <ul>
+          {% for range in results.primes_ranges %}
+          <li>[{{ range[0] }}, {{ range[1] }}]</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %} {% endif %}
+    </div>
+  </body>
+</html>
